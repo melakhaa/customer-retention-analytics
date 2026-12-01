@@ -1,0 +1,7 @@
+# Planned dependencies; pin versions when the analytical workflow is validated.
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+notebook

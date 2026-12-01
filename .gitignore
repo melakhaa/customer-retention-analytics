@@ -1,0 +1,14 @@
+# Local data; keep directory placeholders only.
+/transaction_data.csv
+/02_data_collection/raw/*
+!/02_data_collection/raw/.gitkeep
+/02_data_collection/market_research/responses/
+/03_data_cleaning/processed/*
+!/03_data_cleaning/processed/.gitkeep
+
+# Local credentials and Python/Jupyter artifacts.
+.env
+.env.*
+.venv/
+__pycache__/
+.ipynb_checkpoints/
