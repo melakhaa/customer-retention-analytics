@@ -1,7 +1,5 @@
-# Planned dependencies; pin versions when the analytical workflow is validated.
+# Dependencies for the notebook and Excel export.
 pandas
 numpy
-matplotlib
-seaborn
-scipy
 notebook
+XlsxWriter

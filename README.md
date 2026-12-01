@@ -1,14 +1,22 @@
 # Customer Retention and Promotional Effectiveness Analysis
 
-A product and business analytics portfolio project using *dunnhumby — The Complete Journey*. The case asks which household segments, product categories, and promotions a grocery retailer should prioritize for a controlled retention test. The dataset is not Grab operational data.
+A product and business analytics portfolio project using the transaction table from *dunnhumby — The Complete Journey*. It asks which households a grocery retailer should prioritize for a retention test. This is not Grab operational data.
 
-**Status:** Phase 1 is ready for review. No dataset has been supplied or inspected, and there are no analytical findings yet.
+| Path | Purpose |
+| --- | --- |
+| [`customer_retention_analysis.ipynb`](customer_retention_analysis.ipynb) | Six-step workflow from defining the problem to making recommendations. Includes pandas analysis and independent SQLite KPI checks. |
+| `customer_analysis.xlsx` | Locally generated Excel analysis and interactive dashboard. See the [dashboard notes](dashboard/README.md). |
+| `data/raw/` and `data/processed/` | Original inputs and local SQLite output. Data files are ignored by Git. |
 
-## Phase 1 deliverables
+## Run locally
 
-- [Business problem and stakeholders](01_problem_definition/business_problem.md)
-- [Business questions and intended decisions](01_problem_definition/business_questions.md)
-- [Provisional KPI dictionary](01_problem_definition/kpi_dictionary.md)
-- [Scope, assumptions, and review gate](01_problem_definition/project_scope.md)
+Put the supplied `transaction_data.csv` in `data/raw/`, then run all notebook cells from top to bottom:
 
-Follow [ROADMAP.md](ROADMAP.md) for the six phase gates and the repository layout. Once Phase 1 is approved, place the release you acquired and any accompanying documentation in `02_data_collection/raw/` for local inspection. Do not commit raw or restricted data, credentials, or identifiable research responses.
+```sh
+python -m pip install -r requirements.txt
+jupyter notebook customer_retention_analysis.ipynb
+```
+
+The notebook regenerates the SQLite basket table using Python's built-in `sqlite3` and writes the workbook using XlsxWriter. Copy the workbook first if you want to keep manual edits. No database server is needed.
+
+The supplied file has no product category, campaign assignment, or offer exposure data. Coupon-discount share describes what was recorded on qualifying baskets; it is not redemption rate, lift, or ROI. Keep raw data and generated outputs local until the release's sharing terms are verified.
